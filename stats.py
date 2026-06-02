@@ -16,7 +16,6 @@ def get_chars(text: str) -> dict[str,int]:
         if char not in counts:
             counts[char] = 0
         counts[char] += 1
-    # print(counts)
     return counts
 
 class CharacterCount(TypedDict):
@@ -37,7 +36,3 @@ def sort_dict(dictionary:dict[str,int]) -> list[CharacterCount]:
     for item in sorted_list:
         print(f"{item['char']}: {item['num']}")
     return sorted_list
-
-
-# Import and call the function in main.py, and capture the result.
-# Print the report to the console as shown above. If the character is not an alphabetical character (using the .isalpha() method), just skip it. (Be sure to match the expected output in the CLI tests!)
