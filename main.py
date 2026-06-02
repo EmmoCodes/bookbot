@@ -1,6 +1,14 @@
+from stats import get_num_words, get_chars, sort_dict
+import sys
+
 def main(filepath):
+    
+
+
     text = get_book_text(filepath)
-    get_words(text)
+    get_num_words(text)
+    dictionary = get_chars(text)
+    sort_dict(dictionary)
 
 
 def get_book_text(filepath) -> str:
@@ -8,24 +16,10 @@ def get_book_text(filepath) -> str:
         book:str = file.read()
         return book
     
+    get_words(book)
 
-# Assignment
-
-#     Write a new function that accepts the text from the book as a string, and returns the number of words in the string. The .split() method will be helpful here.
-#     Instead of printing the books contents, print this message to the console:
-
-# Found {num_words} total words
-
-# Replace {num_words} with the actual number of words in the book.
-
-def get_words(text:str) -> int:
-    num_words:int = 0
-    # print(text)
-    for words in text:
-        num_words += 1
-    print(num_words)
-    pass
-
-
-get_words("/Users/marco/workspace/bootdev/bookbot/books/frankenstein.txt")
-main("/Users/marco/workspace/bootdev/bookbot/books/frankenstein.txt")
+if len(sys.argv) != 2:
+        print("Usage: python3 main.py <path_to_book>")
+        sys.exit(1)
+        
+main(sys.argv[1])
